@@ -1,53 +1,49 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
+export type Theme = 'dark' | 'neon' | 'blood';
 
-import { Platform } from 'react-native';
+export interface ThemeColors {
+  background: string;
+  wall: string;
+  path: string;
+  player: string;
+  exit: string;
+  text: string;
+  textMuted: string;
+  border: string;
+  button: string;
+}
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
-
-export const Colors = {
-  light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
-  },
+export const themes: Record<Theme, ThemeColors> = {
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+    background: '#030712',
+    wall: '#14532d',
+    path: '#030712',
+    player: '#4ade80',
+    exit: '#fbbf24',
+    text: '#4ade80',
+    textMuted: '#166534',
+    border: '#4ade80',
+    button: '#14532d',
+  },
+  neon: {
+    background: '#0a0a0a',
+    wall: '#1e3a5f',
+    path: '#0a0a0a',
+    player: '#00d4ff',
+    exit: '#ff00ff',
+    text: '#00d4ff',
+    textMuted: '#1e3a5f',
+    border: '#00d4ff',
+    button: '#1e3a5f',
+  },
+  blood: {
+    background: '#0a0000',
+    wall: '#7f1d1d',
+    path: '#0a0000',
+    player: '#ef4444',
+    exit: '#fbbf24',
+    text: '#ef4444',
+    textMuted: '#7f1d1d',
+    border: '#ef4444',
+    button: '#7f1d1d',
   },
 };
-
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-  },
-});
