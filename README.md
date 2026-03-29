@@ -1,50 +1,68 @@
-# Welcome to your Expo app 👋
+# Maze Runner
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A maze game built with React Native and Expo.
 
-## Get started
+## Download
 
-1. Install dependencies
+Get the latest APK directly.
 
-   ```bash
-   npm install
-   ```
+1. Go to the [Releases](https://github.com/darkm4tter07/Maze-Runner/releases/download/v1.1.0/MazeRunner.apk) page
+2. Download `maze-runner.apk` from the latest release
+3. Open the file on your Android device
+4. Allow installation from unknown sources if prompted
+5. Install and play
 
-2. Start the app
+> ios users — use [Expo Go](https://apps.apple.com/app/expo-go/id982107779) and scan the QR code from the releases page instead.
 
-   ```bash
-   npx expo start
-   ```
+## What it is
 
-In the output, you'll find options to open the app in a
+Maze Runner generates random mazes using a recursive backtracking algorithm. Navigate from the green start to the yellow exit using the D-pad controls. Each maze is unique — no two are the same.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Features
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- 4 difficulty levels — Easy, Medium, Hard, and Nightmare
+- Nightmare mode has fog of war — only nearby cells are visible
+- Rift Mode adds random teleportation portals to the walls
+- 3 visual themes — Dark, Neon, and Blood
+- Comet trail follows the player through the maze
+- Timer starts on first move, tracks milliseconds
+- Personal best scores saved per difficulty
+- Sound effects and haptic feedback
+- Works on Android and iPad
 
-## Get a fresh project
+## Built with
 
-When you're ready, run:
+- React Native + Expo
+- Expo Router for navigation
+- NativeWind for styling
+- AsyncStorage for saving scores and settings
+- EAS Build for production APK
 
+## Run it locally
 ```bash
-npm run reset-project
+git clone https://github.com/darkm4tter07/maze-runner
+cd maze-runner
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Scan the QR code with Expo Go on your phone.
 
-## Learn more
+## Build APK
+```bash
+eas build -p android --profile production
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## How the maze works
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+The maze is generated using the recursive backtracker algorithm — starts with a grid of walls, then carves paths by randomly visiting unvisited cells. The result is a perfect maze with exactly one solution path between any two points.
 
-## Join the community
+## Screenshots
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f95b0b92-5a04-4b68-b7bd-72b7db43390f" width="30%" />
+  &nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/34c79a93-fb48-4718-a65a-d798a233ce76" width="30%" />
+  &nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/42af0be9-9bb0-400b-a727-68a1b37559de" width="30%" />
+</p>
